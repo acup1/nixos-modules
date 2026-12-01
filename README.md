@@ -78,6 +78,7 @@ modules = [
 | **fluxcast** | NixOS | Утилита трансляции Fluxcast (локальная сборка из исходников) | [fluxcast/README.md](fluxcast/README.md) |
 | **fonts** | NixOS + Darwin | Системные шрифты (MS Core Fonts, Noto CJK, MigMix) и Nerd Fonts | [fonts/README.md](fonts/README.md) |
 | **fprint** | NixOS | Аутентификация по отпечатку пальца через PAM и fprintd | [fprint/README.md](fprint/README.md) |
+| **frp** | NixOS | Клиенты FRP с файлами токенов и отдельными TCP- и UDP-прокси | [frp/README.md](frp/README.md) |
 | **games** | NixOS + Darwin | Игры: Wine Wayland, Bottles, Sudoku, Steam с пробросом портов | [games/README.md](games/README.md) |
 | **gnome-theming** | Home (Linux) | Расширения GNOME Shell для панели, дока и рабочего стола | [gnome-theming/README.md](gnome-theming/README.md) |
 | **graphics** | NixOS + Darwin | САПР и графика: FreeCAD, Darktable, библиотеки OpenGL/Nvidia/Mesa | [graphics/README.md](graphics/README.md) |

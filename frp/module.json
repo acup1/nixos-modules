@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "title": "FRP-клиент",
+  "description": "Обратный прокси для TCP- и UDP-сервисов через внешний FRP-сервер.",
+  "layers": {
+    "nixos": ["linux"]
+  },
+  "options": [
+    {
+      "layer": "nixos",
+      "path": ["components", "frp", "instances", "default", "enable"],
+      "title": "Включить клиент FRP",
+      "description": "Запускает клиент с именем default.",
+      "type": "bool",
+      "default": false
+    },
+    {
+      "layer": "nixos",
+      "path": ["components", "frp", "instances", "default", "serverAddress"],
+      "title": "Адрес FRP-сервера",
+      "description": "DNS-имя или IP-адрес сервера frps.",
+      "type": "string",
+      "default": ""
+    },
+    {
+      "layer": "nixos",
+      "path": ["components", "frp", "instances", "default", "serverPort"],
+      "title": "Порт FRP-сервера",
+      "description": "Порт, к которому подключается frpc.",
+      "type": "integer",
+      "default": 7000
+    },
+    {
+      "layer": "nixos",
+      "path": ["components", "frp", "instances", "default", "tokenFile"],
+      "title": "Файл токена FRP",
+      "description": "Абсолютный путь к файлу с токеном на хосте вне Nix store.",
+      "type": "string",
+      "default": ""
+    },
+    {
+      "layer": "nixos",
+      "path": ["components", "frp", "instances", "default", "tokenFileFormat"],
+      "title": "Формат файла токена",
+      "description": "raw для файла с токеном, env для файла с переменной FRP_TOKEN.",
+      "type": "string",
+      "choices": ["raw", "env"],
+      "default": "raw"
+    },
+    {
+      "layer": "nixos",
+      "path": ["components", "frp", "instances", "default", "tcpPorts"],
+      "title": "TCP-порты",
+      "description": "JSON-массив строк. Укажите один порт или пару локальный:удалённый.",
+      "type": "string_list",
+      "default": []
+    },
+    {
+      "layer": "nixos",
+      "path": ["components", "frp", "instances", "default", "udpPorts"],
+      "title": "UDP-порты",
+      "description": "JSON-массив строк. Укажите один порт или пару локальный:удалённый.",
+      "type": "string_list",
+      "default": []
+    },
+    {
+      "layer": "nixos",
+      "path": ["components", "frp", "instances", "default", "localAddress"],
+      "title": "Адрес локальных сервисов",
+      "description": "Хост, на который frpc пересылает входящие соединения.",
+      "type": "string",
+      "default": "127.0.0.1"
+    },
+    {
+      "layer": "nixos",
+      "path": ["components", "frp", "instances", "default", "protocol"],
+      "title": "Транспорт FRP",
+      "description": "Протокол соединения между клиентом и сервером FRP.",
+      "type": "string",
+      "choices": ["tcp", "quic", "kcp", "websocket", "wss"],
+      "default": "tcp"
+    },
+    {
+      "layer": "nixos",
+      "path": ["components", "frp", "instances", "default", "enableTLS"],
+      "title": "TLS для FRP",
+      "description": "Включает TLS для соединения с FRP-сервером.",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "layer": "nixos",
+      "path": ["components", "frp", "instances", "default", "poolCount"],
+      "title": "Пул соединений FRP",
+      "description": "Количество заранее открываемых соединений для проксирования.",
+      "type": "integer",
+      "default": 1
+    }
+  ]
+}
