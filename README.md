@@ -40,6 +40,19 @@ modules = [
 
 `showWindowDecorations` управляет оформлением окон Ghostty и Alacritty. Значение `true` включает декорации. Пользовательские настройки применяются через Home Manager.
 
+Настройки `.zshrc` доступны в `home.components.shell.zsh`. По умолчанию Zsh устанавливает `TERM=xterm-256color` и `EDITOR=nvim`, а также загружает `~/.skillstore/.env` при наличии файла. Пустая строка `term` или `editor` оставляет унаследованное значение. В `extraInit` можно добавить алиасы, клавиши и другие команды.
+
+```nix
+((import (modulesRoot + "/shell")).withConfig {
+  home.components.shell.zsh = {
+    term = "";
+    editor = "vim";
+    loadSkillstoreEnv = false;
+    extraInit = [ "alias ll='ls -la'" ];
+  };
+})
+```
+
 Для своего каталога укажите `moduleSources = [ modulesRoot /absolute/path/to/private-modules ];` в селекторе хоста. Каждый компонент каталога содержит `default.nix` и `module.json`. Установщик показывает все компоненты и отмечает недоступные на выбранной платформе пакеты и настройки. Для локальных каталогов Git необязателен.
 
 Для новых конфигураций наборы macOS выбираются по назначению, например `browsers`, `dev`, `fonts` или `cli-tools`. Прежний путь `macos-packages/default.nix` поддерживает существующие ручные импорты.

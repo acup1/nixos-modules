@@ -39,11 +39,4 @@ bindkey -s '^T' 'du .^M'
 bindkey -s '^P' 'clear && pokemon-colorscripts -r -b^M'
 
 export NIXPKGS_ALLOW_UNFREE=1
-export EDITOR=nvim
 export SHELL=zsh
-
-if [[ -f "$HOME/.skillstore/.env" ]]; then
-  source "$HOME/.skillstore/.env"
-fi
-
-export TERM=xterm-256color

@@ -112,6 +112,38 @@
       "description": "Подключает Starship в этом компоненте.",
       "type": "bool",
       "default": true
+    },
+    {
+      "layer": "home",
+      "path": ["components", "shell", "zsh", "term"],
+      "title": "Тип терминала Zsh",
+      "description": "Значение TERM в интерактивном Zsh. Пустая строка сохраняет унаследованное значение.",
+      "type": "string",
+      "default": "xterm-256color"
+    },
+    {
+      "layer": "home",
+      "path": ["components", "shell", "zsh", "editor"],
+      "title": "Редактор Zsh",
+      "description": "Значение EDITOR в интерактивном Zsh. Пустая строка сохраняет унаследованное значение.",
+      "type": "string",
+      "default": "nvim"
+    },
+    {
+      "layer": "home",
+      "path": ["components", "shell", "zsh", "loadSkillstoreEnv"],
+      "title": "Окружение SkillStore",
+      "description": "Загружает ~/.skillstore/.env при запуске Zsh, если файл существует.",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "layer": "home",
+      "path": ["components", "shell", "zsh", "extraInit"],
+      "title": "Дополнительные команды Zsh",
+      "description": "Строки для .zshrc после основной настройки. В редакторе установщика вводятся как JSON-массив строк.",
+      "type": "string_list",
+      "default": []
     }
   ]
 }

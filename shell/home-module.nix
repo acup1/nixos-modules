@@ -68,12 +68,43 @@ in {
           };
           initContent = ''
             ${builtins.readFile ./home_packages/zsh/.zshrc}
+            ${lib.optionalString (cfg.zsh.editor != "") "export EDITOR=${lib.escapeShellArg cfg.zsh.editor}"}
+            ${lib.optionalString cfg.zsh.loadSkillstoreEnv ''
+              if [[ -f "$HOME/.skillstore/.env" ]]; then
+                source "$HOME/.skillstore/.env"
+              fi
+            ''}
+            ${lib.optionalString (cfg.zsh.term != "") "export TERM=${lib.escapeShellArg cfg.zsh.term}"}
             ${starshipInit "zsh"}
             ${rebuilds}
+            ${lib.concatLines cfg.zsh.extraInit}
           '';
         };
       }
       {id = "starship"; package = starship;}
     ])
   ];
+
+  options.components.shell.zsh = {
+    term = lib.mkOption {
+      type = lib.types.str;
+      default = "xterm-256color";
+      description = "Terminal type to export in interactive Zsh. An empty value inherits TERM.";
+    };
+    editor = lib.mkOption {
+      type = lib.types.str;
+      default = "nvim";
+      description = "Editor to export in interactive Zsh. An empty value inherits EDITOR.";
+    };
+    loadSkillstoreEnv = lib.mkOption {
+      type = lib.types.bool;
+      default = true;
+      description = "Source the SkillStore environment file when it exists.";
+    };
+    extraInit = lib.mkOption {
+      type = lib.types.listOf lib.types.str;
+      default = [];
+      description = "Additional Zsh commands to run after the component's interactive setup.";
+    };
+  };
 }
