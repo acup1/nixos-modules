@@ -1,5 +1,5 @@
 {config, specialArgs, ...}: let
-  fallback = (builtins.getFlake "path:${toString ../../inputs}").inputs;
+  fallback = (import ../../../../lib/local-flake.nix ../../inputs).inputs;
   inputs = {
     dms = specialArgs.inputs.dms or fallback.dms;
   };

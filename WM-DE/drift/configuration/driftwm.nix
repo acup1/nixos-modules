@@ -1,5 +1,5 @@
 {specialArgs, lib, pkgs, ...}: let
-  fallback = (builtins.getFlake "path:${toString ../inputs}").inputs;
+  fallback = (import ../../../lib/local-flake.nix ../inputs).inputs;
   inputs = {
     driftwm = specialArgs.inputs.driftwm or fallback.driftwm;
   };

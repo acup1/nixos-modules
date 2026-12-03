@@ -3,7 +3,7 @@
   specialArgs,
   ...
 }: let
-  fallback = (builtins.getFlake "path:${toString ../../inputs}").inputs;
+  fallback = (import ../../../../lib/local-flake.nix ../../inputs).inputs;
   inputs = {
     waylandkb = specialArgs.inputs.waylandkb or fallback.waylandkb;
   };

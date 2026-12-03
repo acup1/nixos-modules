@@ -10,7 +10,7 @@
 
   localInputs =
     if inputFlake == null then {} else {
-      inputs = (builtins.getFlake "path:${toString inputFlake}").inputs;
+      inputs = (import ./local-flake.nix inputFlake).inputs;
     };
 
   withConfig = {

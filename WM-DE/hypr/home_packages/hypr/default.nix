@@ -5,7 +5,7 @@
   specialArgs,
   ...
 }: let
-  fallback = (builtins.getFlake "path:${toString ../../inputs}").inputs;
+  fallback = (import ../../../../lib/local-flake.nix ../../inputs).inputs;
   inputs = {
     hyprland = specialArgs.inputs.hyprland or fallback.hyprland;
     iio-hyprland = specialArgs.inputs.iio-hyprland or fallback.iio-hyprland;
