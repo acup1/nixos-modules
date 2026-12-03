@@ -63,6 +63,7 @@ modules = [
 | :--- | :--- | :--- | :--- |
 | **AI** | NixOS + Home (macOS) | Ollama, веб-чат Hermes Agent и Codex CLI | [AI/README.md](AI/README.md) |
 | **android** | NixOS | Подсистема Android (Waydroid) и вебкамера через телефон (DroidCam) | [android/README.md](android/README.md) |
+| **apple-t2** | NixOS (x86_64 Linux) | Ядро, встроенная клавиатура, трекпад и звук на Intel Mac с T2 | [apple-t2/README.md](apple-t2/README.md) |
 | **artcraft** | NixOS + Darwin | 13 приложений ArtCraft из готовых релизов GitHub | [artcraft/README.md](artcraft/README.md) |
 | **base** | NixOS + Darwin | Базовая система: сеть, Nix, кэши, NH, SSH, локаль, Zsh | [base/README.md](base/README.md) |
 | **bluetooth** | NixOS | BlueZ и управление Bluetooth-адаптерами | [bluetooth/README.md](bluetooth/README.md) |
