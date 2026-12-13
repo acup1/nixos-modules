@@ -1,11 +1,11 @@
 # Use the host libraries so that wlroots and the NixOS graphics driver
 # load the same glibc and Mesa ABI. The source and Cargo lock stay pinned.
 {pkgs}: let
-  rev = "255e05f05be1a1b9f7ff71eb34235e8003b0ac38abbeb95e0172d8dcf5b1562a";
+  rev = "28237f19c41eb259eb59cd7242ab2e9ab4f010716614306f648e05f23979f8a0";
   src = builtins.fetchTarball {
     name = "source";
     url = "https://codeload.github.com/acup1/miniwm/tar.gz/${rev}";
-    sha256 = "sha256-lz6RKJlPg8e3ZcwzBb7CQZ1Wnn3ARnet/pkZ5Zz3I+U=";
+    sha256 = "sha256-XC7e8Udr9k/VpVM5cjkfdYPcDjdXN+YSsC5sC/JtrIs=";
   };
 in
   pkgs.callPackage (src + "/package.nix") {}
