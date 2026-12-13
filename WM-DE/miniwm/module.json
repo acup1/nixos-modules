@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "title": "miniWM",
+  "description": "Сеанс Wayland с терминальными панелями, свободными окнами и обзором столов.",
+  "layers": {
+    "nixos": [
+      "linux"
+    ],
+    "home": [
+      "linux"
+    ]
+  },
+  "options": [
+    {
+      "layer": "nixos",
+      "path": [
+        "components",
+        "miniwm",
+        "packages"
+      ],
+      "title": "Пакеты",
+      "description": "Список системных пакетов компонента.",
+      "type": "packages"
+    },
+    {
+      "layer": "nixos",
+      "path": [
+        "components",
+        "miniwm",
+        "enabledPackages",
+        "miniwm"
+      ],
+      "title": "miniWM",
+      "description": "Установить композитор и добавить сеанс miniWM в меню входа.",
+      "type": "bool",
+      "default": true
+    }
+  ]
+}

@@ -110,9 +110,9 @@ modules = [
 | **shell** | NixOS + Darwin + Home | Zsh и приглашение Starship | [shell](shell/default.nix) |
 | **terminal-emulators** | NixOS + Darwin + Home | Ghostty, Alacritty и декорации окон | [terminal-emulators](terminal-emulators/default.nix) |
 | **terminal** | NixOS + Darwin + Home | CLI утилиты, терминал Ghostty/Alacritty, конфиги btop, cava, yazi, zsh | [terminal/README.md](terminal/README.md) |
-| **TV** | NixOS + Darwin | Plasma Bigscreen на NixOS, HDMI-CEC, KDE Connect на NixOS и Mac с Apple Silicon | [TV/default.nix](TV/default.nix) |
+| **TV** | NixOS + Darwin | Plasma Bigscreen или miniWM TV на NixOS, HDMI-CEC, KDE Connect на NixOS и Mac с Apple Silicon | [TV/default.nix](TV/default.nix) |
 | **udev-rules** | NixOS | Дополнительные системные правила udev | [udev-rules/README.md](udev-rules/README.md) |
 | **vpn** | NixOS + Darwin | VPN и прокси: Amnezia VPN, Clash Verge с TUN-режимом | [vpn/README.md](vpn/README.md) |
 | **wireshark** | NixOS + Darwin + Home | Wireshark, захват без sudo и MCP для файлов PCAP | [wireshark/README.md](wireshark/README.md) |
 | **vscode** | Home | Редактор VS Code с кастомной темой acup, Vim-режимом и расширениями | [vscode/README.md](vscode/README.md) |
-| **WM-DE** | NixOS + Home | Оконные менеджеры (Hyprland, Niri, DriftWM, GNOME) и общий слой `common` | [WM-DE/README.md](WM-DE/README.md) |
+| **WM-DE** | NixOS + Home | Оконные менеджеры (Hyprland, Niri, DriftWM, miniWM, GNOME) и общий слой `common` | [WM-DE/README.md](WM-DE/README.md) |

@@ -1,9 +1,10 @@
 {
+  config,
   pkgs,
   username,
   ...
-}: {
-  imports = [(import ../../lib/package-options.nix "TV" (with pkgs.kdePackages; [
+}: let
+  plasmaPackages = with pkgs.kdePackages; [
     {
       id = "plasma-bigscreen";
       package = plasma-bigscreen;
@@ -54,5 +55,8 @@
     {id = "kirigami-addons"; package = kirigami-addons;}
     {id = "kitemmodels"; package = kitemmodels;}
     {id = "layer-shell-qt"; package = layer-shell-qt;}
-  ]))];
+  ];
+  select = entry: entry // {available = !config.components.TV.enabledPackages.miniwm;};
+in {
+  imports = [(import ../../lib/package-options.nix "TV" (map select plasmaPackages))];
 }
