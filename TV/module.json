@@ -53,6 +53,32 @@
       "path": [
         "components",
         "TV",
+        "miniwm",
+        "remoteInterface"
+      ],
+      "title": "Интерфейс веб-пульта",
+      "description": "Имя сетевого интерфейса для пульта miniWM, например wlan0. Укажите и домашнюю подсеть.",
+      "type": "string",
+      "default": ""
+    },
+    {
+      "layer": "nixos",
+      "path": [
+        "components",
+        "TV",
+        "miniwm",
+        "remoteSubnet"
+      ],
+      "title": "Домашняя подсеть веб-пульта",
+      "description": "Частная подсеть IPv4, например 192.168.1.0/24. Пустая строка отключает веб-пульт.",
+      "type": "string",
+      "default": ""
+    },
+    {
+      "layer": "nixos",
+      "path": [
+        "components",
+        "TV",
         "enabledPackages",
         "kdeconnect-kde"
       ],
