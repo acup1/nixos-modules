@@ -17,11 +17,10 @@
       echo "miniWM TV or Wi-Fi unavailable" >&2
       exit 1
     fi
-    if test "''${1:-}" = --screen; then
-      image=$(mktemp "$XDG_RUNTIME_DIR/miniwm-pair-XXXXXX.png")
-      trap 'rm -f "$image"' EXIT
-      ${pkgs.qrencode}/bin/qrencode -m 5 -s 12 -o "$image" < <(tr -d '\n' < "$link")
-      timeout 60 ${pkgs.imv}/bin/imv-wayland -f -s none "$image" || true
+    if test "''${1:-}" = --png; then
+      exec ${pkgs.qrencode}/bin/qrencode -m 5 -s 8 -o - < <(tr -d '\n' < "$link")
+    elif test "''${1:-}" = --screen; then
+      exec ${miniwm}/bin/miniwm ctl tv-key pair
     else
       ${pkgs.qrencode}/bin/qrencode -t ANSIUTF8 < <(tr -d '\n' < "$link")
       cat "$link"
@@ -72,7 +71,7 @@ in {
     components.TV.packages = [pair];
     components.TV.miniwm.extraConfig = lib.mkAfter ''
       bind Super+p tv-key pair
-      tv-pair exec ${pair}/bin/miniwm-pair --screen
+      tv-pair exec ${pair}/bin/miniwm-pair --png
     '';
     systemd.user.services.miniwm-remote = {
       description = "miniWM remote for the local TV session";
