@@ -28,12 +28,10 @@
     startup exec ${ready}
     bar off
     layout floating
-    bind Super+b tv
-    bind Super+Return terminal
+    bind Super+b tv-key home
+    bind Super+space tv-key menu
     bind Super+slash help
-    bind Super+o overview
     bind Super+q close
-    bind Super+Shift+Escape quit
     bind XF86AudioRaiseVolume exec wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+
     bind XF86AudioLowerVolume exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-
     bind XF86AudioMute exec wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
@@ -44,7 +42,7 @@
     export XDG_SESSION_TYPE=wayland
     export NIXOS_OZONE_WL=1 MOZ_ENABLE_WAYLAND=1 QT_QPA_PLATFORM=wayland
     export PATH="${pkgs.wireplumber}/bin:$PATH"
-    exec ${miniwm}/bin/miniwm -c ${tvConfig} "$@"
+    exec ${miniwm}/bin/miniwm --tv -c ${tvConfig} "$@"
   '';
   session = import ../../WM-DE/miniwm/session.nix {
     inherit pkgs;

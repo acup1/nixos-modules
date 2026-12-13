@@ -71,7 +71,8 @@ in {
     && cfg.remoteInterface != "" && cfg.remoteSubnet != "") {
     components.TV.packages = [pair];
     components.TV.miniwm.extraConfig = lib.mkAfter ''
-      tv-app Пульт | exec ${pair}/bin/miniwm-pair --screen
+      bind Super+p tv-key pair
+      tv-pair exec ${pair}/bin/miniwm-pair --screen
     '';
     systemd.user.services.miniwm-remote = {
       description = "miniWM remote for the local TV session";
