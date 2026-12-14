@@ -39,4 +39,5 @@ bindkey -s '^T' 'du .^M'
 bindkey -s '^P' 'clear && pokemon-colorscripts -r -b^M'
 
 export NIXPKGS_ALLOW_UNFREE=1
-export SHELL=zsh
+# OpenSSH uses execv($SHELL, ...) for ProxyCommand and needs an absolute path.
+export SHELL="${commands[zsh]}"

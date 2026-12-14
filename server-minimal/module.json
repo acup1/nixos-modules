@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "title": "Минимальная NixOS",
+  "description": "Профиль minimal и ограничение параллелизма Nix для небольших серверов.",
+  "layers": {
+    "nixos": [
+      "linux"
+    ]
+  },
+  "options": [
+    {
+      "layer": "nixos",
+      "path": [
+        "components",
+        "server-minimal",
+        "maxJobs"
+      ],
+      "title": "Одновременные сборки",
+      "description": "Целое число от 1.",
+      "type": "integer",
+      "default": 1
+    },
+    {
+      "layer": "nixos",
+      "path": [
+        "components",
+        "server-minimal",
+        "cores"
+      ],
+      "title": "Ядра на одну сборку",
+      "description": "Целое число от 1.",
+      "type": "integer",
+      "default": 1
+    },
+    {
+      "layer": "nixos",
+      "path": [
+        "components",
+        "server-minimal",
+        "downloadJobs"
+      ],
+      "title": "Одновременные загрузки",
+      "description": "Целое число от 1.",
+      "type": "integer",
+      "default": 2
+    }
+  ]
+}

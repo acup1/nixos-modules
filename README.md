@@ -96,6 +96,7 @@ modules = [
 | **moonlight** | NixOS + Darwin | Клиент игрового стриминга Moonlight | [moonlight/README.md](moonlight/README.md) |
 | **multimedia** | NixOS + Darwin | Запись и стриминг экрана: OBS Studio | [multimedia/README.md](multimedia/README.md) |
 | **music** | Home (x86_64 Linux, macOS) | Музыкальный плеер Muffon | [music/README.md](music/README.md) |
+| **named-proxy** | NixOS | SSH через WebSocket и веб-приложения по именам хостов | [named-proxy](named-proxy/README.md) |
 | **nix-serve** | NixOS | Локальный бинарный кэш-сервер Nix на порту 5000 | [nix-serve/README.md](nix-serve/README.md) |
 | **nixos-installer** | NixOS + Darwin | Готовый бинарник установщика и редактора конфигурации | [nixos-installer/README.md](nixos-installer/README.md) |
 | **nvf** | Home | Модульная конфигурация Neovim на базе фреймворка nvf | [nvf/README.md](nvf/README.md) |
@@ -104,6 +105,8 @@ modules = [
 | **printing** | NixOS + Darwin | Печать: пакеты CUPS и драйвер fxlinuxprint | [printing/README.md](printing/README.md) |
 | **qbittorrent** | NixOS + Darwin | Торрент-клиент qBittorrent | [qbittorrent/README.md](qbittorrent/README.md) |
 | **ru-locale** | NixOS | Русская локализация (`ru_RU.UTF-8`) и системная консоль | [ru-locale/README.md](ru-locale/README.md) |
+| **server-minimal** | NixOS | Минимальный профиль и лимиты Nix для небольших ВМ | [server-minimal](server-minimal/README.md) |
+| **server-shell** | NixOS | Zsh и Starship без Home Manager | [server-shell](server-shell/README.md) |
 | **sound** | NixOS + Darwin | Звук: Pipewire и утилита управления воспроизведением Playerctl | [sound/README.md](sound/README.md) |
 | **sunshine** | NixOS + Darwin + Home (Linux) | Сервер игрового стриминга Sunshine, скрипты виртуального монитора | [sunshine/README.md](sunshine/README.md) |
 | **cli-tools** | NixOS + Darwin + Home | CLI-утилиты и настройки Yazi и btop | [cli-tools](cli-tools/default.nix) |

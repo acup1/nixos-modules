@@ -1,6 +1,7 @@
 {config, lib, pkgs, specialArgs, ...}: let
   inherit (pkgs.stdenv.hostPlatform) isDarwin;
   cfg = config.components.shell;
+  termInit = import ./term-init.nix {inherit lib; term = cfg.zsh.term;};
   supported = import ../lib/package-supported.nix pkgs;
   flakePath = specialArgs.flakeDir or null;
   integratedHome = specialArgs ? osConfig;
@@ -46,6 +47,7 @@ in {
         available = cfg.standalone && supported (pkgs.bash or null);
         definitions.programs.bash = {
           enable = true;
+          bashrcExtra = lib.mkBefore termInit;
           initExtra = starshipInit "bash";
         };
       }
@@ -54,6 +56,8 @@ in {
         available = supported (pkgs.zsh or null);
         definitions.programs.zsh = {
           enable = true;
+          # Set up terminfo before completion, ZLE and prompt hooks start.
+          envExtra = lib.mkBefore termInit;
           autosuggestion = {
             enable = true;
             strategy = lib.mkDefault ["history"];
@@ -74,7 +78,6 @@ in {
                 source "$HOME/.skillstore/.env"
               fi
             ''}
-            ${lib.optionalString (cfg.zsh.term != "") "export TERM=${lib.escapeShellArg cfg.zsh.term}"}
             ${starshipInit "zsh"}
             ${rebuilds}
             ${lib.concatLines cfg.zsh.extraInit}
@@ -89,7 +92,7 @@ in {
     term = lib.mkOption {
       type = lib.types.str;
       default = "xterm-256color";
-      description = "Terminal type to export in interactive Zsh. An empty value inherits TERM.";
+      description = "Terminal type for Zsh and Bash sessions. An empty value inherits TERM.";
     };
     editor = lib.mkOption {
       type = lib.types.str;

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "title": "Серверный Zsh",
+  "description": "Оболочка и Starship без Home Manager.",
+  "layers": {
+    "nixos": [
+      "linux"
+    ]
+  },
+  "options": [
+    {
+      "layer": "nixos",
+      "path": [
+        "components",
+        "server-shell",
+        "term"
+      ],
+      "title": "Тип терминала",
+      "description": "Пустая строка сохраняет TERM клиента.",
+      "type": "string",
+      "default": "xterm-256color"
+    }
+  ]
+}

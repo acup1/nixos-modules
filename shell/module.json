@@ -116,8 +116,8 @@
     {
       "layer": "home",
       "path": ["components", "shell", "zsh", "term"],
-      "title": "Тип терминала Zsh",
-      "description": "Значение TERM в интерактивном Zsh. Пустая строка сохраняет унаследованное значение.",
+      "title": "Тип терминала Zsh и Bash",
+      "description": "Задаёт TERM при входе до загрузки подсказок. Пустая строка сохраняет TERM. В tmux, screen и консоли Linux тип терминала сохраняется.",
       "type": "string",
       "default": "xterm-256color"
     },
