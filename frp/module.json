@@ -32,6 +32,14 @@
     },
     {
       "layer": "nixos",
+      "path": ["components", "frp", "preferFastest", "default"],
+      "title": "Дополнительные входы сервера",
+      "description": "Список protocol:port для выбора по времени входа с TLS. Пустой список отключает замеры.",
+      "type": "string_list",
+      "default": []
+    },
+    {
+      "layer": "nixos",
       "path": ["components", "frp", "instances", "default", "tokenFile"],
       "title": "Файл токена FRP",
       "description": "Абсолютный путь к файлу с токеном на хосте вне Nix store.",
