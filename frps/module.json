@@ -1,0 +1,6 @@
+{
+  "schemaVersion": 1,
+  "title": "Сервер FRP",
+  "description": "Сервер FRP с динамическими правилами nftables, Caddy, QUIC и WebSocket.",
+  "layers": {"nixos": ["linux"]}
+}

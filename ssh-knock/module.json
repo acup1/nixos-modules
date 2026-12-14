@@ -1,0 +1,6 @@
+{
+  "schemaVersion": 1,
+  "title": "Простукивание для SSH",
+  "description": "Ограничивает новые входы SSH и WebSocket по IP. Порты задаются в настройках хоста.",
+  "layers": {"nixos": ["linux"]}
+}
