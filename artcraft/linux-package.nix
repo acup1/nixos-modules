@@ -3,8 +3,7 @@
   stdenv,
   stdenvNoCC,
   fetchurl,
-  autoPatchelfHook,
-  makeWrapper,
+  runtimeShell,
   alsa-lib,
   cups,
   dbus,
@@ -15,7 +14,6 @@
   libxkbcommon,
   vulkan-loader,
   wayland,
-  wayland-protocols,
   libx11,
   libxcursor,
   libxext,
@@ -33,25 +31,7 @@
   description,
 }: let
   archivePrefix = "${pname}-${version}-linux-${stdenv.hostPlatform.parsed.cpu.name}";
-in stdenvNoCC.mkDerivation {
-  inherit pname version;
-
-  src = fetchurl {
-    url = "${releaseUrl}/${archivePrefix}.tar.gz";
-    inherit hash;
-  };
-
-  sourceRoot = archivePrefix;
-  dontConfigure = true;
-  dontBuild = true;
-  dontStrip = true;
-
-  nativeBuildInputs = [
-    autoPatchelfHook
-    makeWrapper
-  ];
-
-  buildInputs = [
+  runtimeLibs = lib.makeLibraryPath [
     alsa-lib
     cups.lib
     dbus
@@ -63,7 +43,6 @@ in stdenvNoCC.mkDerivation {
     stdenv.cc.cc.lib
     vulkan-loader
     wayland
-    wayland-protocols
     libx11
     libxcursor
     libxext
@@ -74,42 +53,49 @@ in stdenvNoCC.mkDerivation {
     libxcb
   ];
 
+  loader = stdenv.cc.bintools.dynamicLinker;
+in stdenvNoCC.mkDerivation {
+  inherit pname version;
+  src = fetchurl {
+    url = "${releaseUrl}/${archivePrefix}.tar.gz";
+    inherit hash;
+  };
+
+  dontUnpack = true;
+  dontConfigure = true;
+  dontBuild = true;
+  dontFixup = true;
+
   installPhase = ''
     runHook preInstall
+    mkdir -p "$out"
+    tar -xzf "$src" --strip-components=1 -C "$out" \
+      "${archivePrefix}/bin" "${archivePrefix}/share"
+    test -x "$out/bin/${pname}"
+    mv "$out/bin" "$out/libexec"
+    mkdir "$out/bin"
 
-    mkdir -p $out
-    cp -r bin share $out/
-
-    runHook postInstall
-  '';
-
-  postFixup = ''
-    # Release binaries load graphics, audio, and file-dialog libraries at runtime.
-    runtimeLibs="${lib.makeLibraryPath [
-      alsa-lib
-      (lib.getLib dbus)
-      libGL
-      libglvnd
-      libxkbcommon
-      vulkan-loader
-      wayland
-      libx11
-      libxcursor
-      libxext
-      libxi
-      libxinerama
-      libxrandr
-      libxrender
-      libxcb
-    ]}"
-
-    for bin in "$out"/bin/*; do
-      if [ -f "$bin" ] && [ -x "$bin" ]; then
-        wrapProgram "$bin" \
-          --prefix LD_LIBRARY_PATH : "$runtimeLibs" \
-          --prefix PATH : "${lib.makeBinPath [ zenity ]}"
+    # Keep upstream ELF files intact and resolve libraries only at launch.
+    for exe in "$out"/libexec/*; do
+      if [ -f "$exe" ] && [ -x "$exe" ]; then
+        wrapper="$out/bin/$(basename "$exe")"
+        cat > "$wrapper" <<'EOF'
+    #!${runtimeShell}
+    export PATH="${lib.makeBinPath [ zenity ]}:$PATH"
+    export LD_LIBRARY_PATH="${runtimeLibs}''${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+    EOF
+        printf 'exe=%q\n' "$exe" >> "$wrapper"
+        cat >> "$wrapper" <<'EOF'
+    if [ -n "''${NIX_LD:-}" ] && [ -x "$NIX_LD" ]; then
+      export NIX_LD="${loader}"
+      exec "$exe" "$@"
+    fi
+    exec "${loader}" --argv0 "$exe" "$exe" "$@"
+    EOF
+        chmod +x "$wrapper"
       fi
     done
+    runHook postInstall
   '';
 
   meta = with lib; {
