@@ -13,6 +13,9 @@ keybind = ctrl+shift+e=new_split:right
 keybind = ctrl+shift+d=new_split:down
 keybind = ctrl+shift+w=unbind
 keybind = ctrl+shift+w=close_surface
+keybind = ctrl+shift+equal=increase_font_size:1
+keybind = ctrl+shift+minus=decrease_font_size:1
+keybind = ctrl+shift+digit_0=reset_font_size
 adjust-cursor-thickness = 2
 cursor-color = #999999
 cursor-opacity = 0.8
