@@ -69,6 +69,7 @@ modules = [
 | **bluetooth** | NixOS | BlueZ и управление Bluetooth-адаптерами | [bluetooth/README.md](bluetooth/README.md) |
 | **bootloader** | NixOS | GRUB UEFI загрузчик с кастомной темой Intervals и поддержкой aarch64 | [bootloader/README.md](bootloader/README.md) |
 | **browsers** | NixOS + Darwin | Веб-браузеры: Google Chrome, Tor Browser, Zen Browser | [browsers/README.md](browsers/README.md) |
+| **cachix** | NixOS + Darwin | Выбираемые бинарные кеши Cachix | [cachix/README.md](cachix/README.md) |
 | **caelestia-shell** | NixOS | Оболочка Caelestia Shell из внешнего Flake | [caelestia-shell/README.md](caelestia-shell/README.md) |
 | **circuit-artist** | NixOS | Логическая игра-симулятор цифровых схем Circuit Artist | [circuit-artist/README.md](circuit-artist/README.md) |
 | **codex** | NixOS + Darwin | OpenAI Codex CLI | [codex/README.md](codex/README.md) |

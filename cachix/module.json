@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "title": "Cachix",
+  "description": "Независимые переключатели бинарных кешей Cachix.",
+  "layers": {
+    "nixos": [
+      "linux"
+    ],
+    "darwin": [
+      "darwin"
+    ]
+  },
+  "options": [
+    {
+      "layer": "nixos",
+      "path": [
+        "components",
+        "cachix",
+        "providers",
+        "cuda-maintainers"
+      ],
+      "title": "cuda-maintainers",
+      "description": "Использовать бинарный кеш cuda-maintainers и доверять его ключу.",
+      "type": "bool",
+      "default": false
+    },
+    {
+      "layer": "nixos",
+      "path": [
+        "components",
+        "cachix",
+        "providers",
+        "devenv"
+      ],
+      "title": "devenv",
+      "description": "Использовать бинарный кеш devenv и доверять его ключу.",
+      "type": "bool",
+      "default": false
+    },
+    {
+      "layer": "nixos",
+      "path": [
+        "components",
+        "cachix",
+        "providers",
+        "hyprland"
+      ],
+      "title": "hyprland",
+      "description": "Использовать бинарный кеш hyprland и доверять его ключу.",
+      "type": "bool",
+      "default": false
+    },
+    {
+      "layer": "nixos",
+      "path": [
+        "components",
+        "cachix",
+        "providers",
+        "nix-community"
+      ],
+      "title": "nix-community",
+      "description": "Использовать бинарный кеш nix-community и доверять его ключу.",
+      "type": "bool",
+      "default": false
+    },
+    {
+      "layer": "darwin",
+      "path": [
+        "components",
+        "cachix",
+        "providers",
+        "cuda-maintainers"
+      ],
+      "title": "cuda-maintainers",
+      "description": "Использовать бинарный кеш cuda-maintainers и доверять его ключу.",
+      "type": "bool",
+      "default": false
+    },
+    {
+      "layer": "darwin",
+      "path": [
+        "components",
+        "cachix",
+        "providers",
+        "devenv"
+      ],
+      "title": "devenv",
+      "description": "Использовать бинарный кеш devenv и доверять его ключу.",
+      "type": "bool",
+      "default": false
+    },
+    {
+      "layer": "darwin",
+      "path": [
+        "components",
+        "cachix",
+        "providers",
+        "hyprland"
+      ],
+      "title": "hyprland",
+      "description": "Использовать бинарный кеш hyprland и доверять его ключу.",
+      "type": "bool",
+      "default": false
+    },
+    {
+      "layer": "darwin",
+      "path": [
+        "components",
+        "cachix",
+        "providers",
+        "nix-community"
+      ],
+      "title": "nix-community",
+      "description": "Использовать бинарный кеш nix-community и доверять его ключу.",
+      "type": "bool",
+      "default": false
+    }
+  ]
+}
